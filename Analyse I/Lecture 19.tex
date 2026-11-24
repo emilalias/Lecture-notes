@@ -1,0 +1,89 @@
+\todo{Lecture 19}
+\begin{theorem}[TAF generalise]
+Soient $a<b$ et $f,g:[a,b]\to \mathbb{R}$ continues sur $[a,b]$ et derivable sur $(a,b)$. Si $g'(x)\neq 0$ pour tout $x \in(a,b)$, alors $g(b)\neq g(a)$ et il existe $c\in(a,b)$ tel que
+$$
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.
+$$
+\end{theorem}
+\begin{proof}
+Choisissons $\lambda \in \mathbb{R}$ tel que $h(x)=f(x)-\lambda g(x)$ satisfasse $h(a)=h(b)$. Donc posons
+$$
+\lambda=\frac{f(b)-f(a)}{g(b)-g(a)},
+$$
+qui est valable car $g(b)\neq g(a)$. En appliquant Rolle sur $h$ on obtient un point $c\in(a,b)$ tel que
+$$
+0=h'(c)=f'(c)-\lambda g'(c).
+$$
+Donc
+$$
+\lambda=\frac{f'(c)}{g'(c)}.
+$$
+\end{proof}
+\begin{theorem}
+Soient $a<b$ reels et $f,g:(a,b)\to \mathbb{R}$ derivables, telles que $g'$ ne s'annule pas. Supposons, pour $x\to a^{+}$:
+\begin{enumerate}
+\item $f(x)\to 0$ et $g(x)\to 0$, ou bien $|f(x)|\to +\infty$ et $|g(x)|\to +\infty$;
+\item $\frac{f'(x)}{g'(x)}\to \ell \in \mathbb{R}\cup \{ -\infty,+\infty \}$.
+\end{enumerate}
+Alors
+$$
+\lim_{ x \to a^{+} } \frac{f(x)}{g(x)}=\ell.
+$$
+\end{theorem}
+\begin{proof}[Preuve pour le cas $0/0$]
+Posons $f(a)=0$ et $g(a)=0$. Prenons $x \in(a,b)$. Alors, $f$ et $g$ sont continues sur $[a,x]$ et derivables sur $(a,x)$ et $g'(y)\neq 0$ pour tout $y\in(a,b)$. Par le TAF generalise, il existe $c_{x}\in(a,x)$ tel que
+$$
+\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_{x})}{g'(c_{x})}.
+$$
+Comme $c_{x}\in(a,x)$ pour tout $x \in(a,b)$, on a que $c_{x}\to a^{+}$ quand $x\to a^{+}$. Donc
+$$
+\lim_{ x \to a^{+} } \frac{f(x)}{g(x)}=\lim_{ x \to a^{+} } \frac{f'(c_{x})}{g'(c_{x})}=\lim_{ y \to a^{+} } \frac{f'(y)}{g'(y)}.
+$$
+\end{proof}
+\begin{remark}
+On n'exige pas que $f$ ou $g$ soit definie ou derivable au point limite. On peut iterer la regle tant que la limite est de forme indeterminee.
+\end{remark}
+
+
+\chapter{Series entieres}
+\begin{definition}
+Une serie entiere est une expression de la forme
+$$
+\sum_{n=0}^{\infty} a_{n}(x-x_{0})^{n}=a_{0}+a_{1}(x-x_{0})+\dots +a_{n}(x-x_{0})^{n}+\dots
+$$
+ou $(a_{n})_{n\ge 0}$ est une suite reelle et $x_{0}\in \mathbb{R}$ est le centre de la serie entiere. Sa $n$-ieme somme partielle $S_{n}$ est un polynome de degre au plus $n$:
+$$
+S_{n}(x)=\sum_{k=0}^{n} a_{k}(x-x_{0})^{k}.
+$$
+\end{definition}
+\begin{remark}
+Sans perte, on supposera $x_{0}=0$; sinon, on peut changer de variable : $t=x-x_{0}$.
+\end{remark}
+\begin{definition}
+Soit $D\subseteq \mathbb{R}$. On dit que la serie entiere:
+\begin{itemize}
+\item converge sur $D$ si $(S_{n})$ converge ponctuellement sur $D$.
+\item converge uniformement sur $D$ si $(S_{n})$ converge uniformement sur $D$.
+\end{itemize}
+\end{definition}
+\begin{theorem}
+Supposons qu'il existe $\overline{x}\neq 0$ tel que $\sum_{k=0}^{\infty}a_{k}\overline{x}^{k}$ converge. Alors, $\sum_{k=0}^{\infty}a_{k}x^{k}$ converge absolument pour tout $x$ tel que $|x|<|\overline{x}|$. En particulier, la serie entiere converge sur $(-|\overline{x}|,|\overline{x}|)$.
+\end{theorem}
+\begin{proof}
+On veut montrer que $\sum_{k=0}^{\infty}|a_{k}x^{k}|$ converge. On sait que $\sum_{k=0}^{\infty}a_{k}\overline{x}^{k}$ converge. Donc, $a_{k}\overline{x}^{k}\to 0$. Donc, $(a_{k}\overline{x}^{k})_{k\ge 0}$ est bornee : il existe $c>0$ tel que $|a_{k}\overline{x}^{k}|\le c$ pour tout $k$. 
+
+Pour $|x|<|\overline{x}|$, soit $\rho=\frac{x}{\overline{x}}$, on a que $|\rho|<1$. Alors,
+\begin{align*}
+|a_{k}x^{k}| & =|a_{k}||x|^{k} \\
+ & =|a_{k}||\overline{x}\rho|^{k} \\
+ & =|a_{k}\overline{x}^{k} ||\rho|^{k} \\
+ & \le c|\rho|^{k}.
+\end{align*}
+Par comparaison, comme $\sum_{k=0}^{\infty} c|\rho|^{k}$ converge, on a que $\sum_{k=0}^{\infty} |a_{k}x^{k}|$ converge.
+\end{proof}
+\begin{definition}
+Le rayon de convergence de $\sum_{n=0}^{\infty}a_{n}x^{n}$ est
+$$
+R=\sup \left\{  |x|:\sum_{n=0}^{\infty} a_{n}x^{n}  \text{ converge}\right\}\in[0,+\infty]. 
+$$
+\end{definition}
