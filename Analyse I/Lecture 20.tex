@@ -1,0 +1,118 @@
+\todo{Lecture 20}
+\begin{proposition}
+Le rayon de convergence de $\sum_{n=0}^{\infty}a_{n}x^{n}$ est donne par
+$$
+R=\frac{1}{\limsup_{ n \to \infty } |a_{n}|^{1/n}}.
+$$
+avec les conventions $1/0=+\infty$ et $1/(+\infty)=0$.
+\end{proposition}
+\begin{proof}
+Posons $L=\limsup_{ n \to \infty }|a_{n}|^{1/n}\in[0,+\infty]$. Pour $x\neq 0$,
+$$
+\limsup_{ n \to \infty } |a_{n}x^{n}|^{1/n}=|x|L.
+$$
+La regle de Cauchy donne la converge absolue si $|x|L<1$ et la divergence si $|x|L>1$. Des lors, $R=1/L$ avec les conventions indiques.
+\end{proof}
+
+\begin{theorem}
+Soit $\sum_{k=0}^{\infty}a_{k}x^{k}$ une serie entiere de rayon $R>0$. Pour tout $r$ tel que $0<r<R$, elle converge uniformement sur $[-r,r]$.
+\end{theorem}
+\begin{proof}
+Fixon $r\in(0,R)$. Soit $f_{n}(x)=\sum_{k=0}^{n}a_{k}x^{k}$, on a que $f_{n}$ converge simplement vers $f$ sur $(-R,R)$ avec $f(x)=\sum_{k=0}^{\infty}a_{k}x^{k}$. Soit $x \in [-r,r]$. On a 
+\begin{align*}
+|f(x)-f_{n}(x)| & =\left\lvert  \sum_{k=0}^{\infty} a_{k}x^{k}-\sum_{k=0}^{n} a_{k}x^{k}  \right\rvert \\
+ & =\left\lvert  \sum_{k=n+1}^{\infty} a_{k}x^{k}  \right\rvert  \\
+ & \le \sum_{k=n+1}^{\infty} |a_{k}x^{k}| \\
+ & \le \sum_{k=n+1}^{\infty} |a_{k}|r^{k}=:c_{n}. 
+\end{align*}
+Or $\sum_{k=0}^{\infty}a_{k}r^{k}$ converge absolument car c'est la serie entiere evalue en $x=r\in(-R,R)$, donc $\sum_{k=0}^{\infty}|a_{k}|r^{k}$ converge et donc $c_{n}\to0$. Comme $c_{n}\to 0$, pour tout $\varepsilon>0$, il existe $N_{\varepsilon}$ tel que pour tout $n\ge N_{\varepsilon}$, on a que $c_{n}<\varepsilon$. Donc
+$$
+\forall\varepsilon>0\,\forall n\ge N_{\varepsilon} \, \forall x \in [-r,r]:|f_{n}(x)-f(x)|\le c_{n}<\varepsilon.
+$$
+\end{proof}
+\begin{corollary}
+La fonction $f(x)=\sum_{k=0}^{\infty}a_{k}x^{k}$ est continue sur $(-R,R)$.
+\end{corollary}
+\begin{theorem}
+Soit 
+$$
+f(x)=\sum_{k=0}^{\infty} a_{k}x^{k},\quad |x|<R,
+$$
+ou $R>0$ est le rayon de convergence. Alors $f\in C^{\infty}((-R,R))$ et
+$$
+f'(x)=\sum_{k=1}^{\infty} ka_{k}x^{k-1}.
+$$
+Le rayon de la serie derivee est aussi $R$. Plus generalement, pour $n\ge 1$, 
+$$
+f^{(n)}(x)=\sum_{k=n}^{\infty}k(k-1)\dots(k-n+1)a_{k}x^{k-n}
+$$
+avec le meme rayon de convergence.
+\end{theorem}
+
+\section{La fonction exponentielle}
+
+\begin{definition}
+On definit
+$$
+\exp:\mathbb{R}\to \mathbb{R},\quad \exp(x)=\sum_{k=0}^{\infty}  \frac{x^{k}}{k!}.
+$$
+\end{definition}
+\begin{proposition}
+Si $f:\mathbb{R}\to \mathbb{R}$ est derivable et satisfait $f(0)=1$ et $f'=f$, alors $f=\exp$.
+\end{proposition}
+\begin{proof}
+On exprime $f$ avec son polynome de Taylor 
+$$
+p_{n}(x)=\sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!}x^{k}=\sum_{k=0}^{n} \frac{1}{k!}x^{k}.
+$$
+Donc
+\begin{align*}
+|f(x)-\exp(x)| & =|f(x)-p_{n}(x)+p_{n}(x)-\exp(x)| \\
+ & \le |f(x)-p_{n}(x)|+|p_{n}(x)-\exp(x)| \\
+ &  \le \left\lvert  \frac{f^{(n+1)}(c_{n,x})}{(n+1)!}x^{n+1}  \right\rvert  \\
+ &  \le \frac{|f(c_{n,x})|}{(n+1)!}|x|^{n+1}.
+\end{align*}
+Par Weierstrass, comme $f$ est continue et que $c_{n,x}$ est dans l'intervalle ferme et borne defini par $0$ et $x$, il existe un reel $M_{x}$ tel que $|f(c_{n,x})|\le M_{x}$ pour tout $n$. Donc
+$$
+|f(x)-\exp(x)|\le M_{x} \frac{|x|^{n+1}}{(n+1)!}+\left\lvert  \sum_{k=n+1}^{\infty} \frac{x^{k}}{k!}  \right\rvert \to 0.
+$$
+Donc $f(x)=\exp(x)$.
+\end{proof}
+
+\begin{proposition}
+La fonction exponentielle a les proprietes suivantes :
+\begin{enumerate}
+\item $\exp(0)=1$, $\exp'=\exp$ et $\exp \in C^{\infty}(\mathbb{R})$.
+\item Pour $x,y\in \mathbb{R}$, 
+$$
+\exp(x+y)=\exp(x)\exp(y).
+$$
+\item $\exp$ est strictement positive et strictement croissante.
+\item Pour tout $x \in \mathbb{R}$, $\exp(x)\ge 1+x$ et 
+$$
+\lim_{ x \to +\infty } \exp(x)=+\infty,\quad \lim_{ x \to -\infty } \exp(x)=0.
+$$
+\item $\exp:\mathbb{R}\to(0,+\infty)$ est bijective.
+\item Pour $x \in \mathbb{R}$ et $q\in \mathbb{Q}$,
+$$
+\exp(qx)=\exp(x)^{q}.
+$$
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item Par definition.
+\item Soit $h(x)=\exp(x)\exp(-x)$. On a que 
+$$
+h'(x)=\exp(x)\exp(-x)-\exp(x)\exp(-x)=0.
+$$
+Donc $h$ est constante. Or, $h(0)=\exp(0)\exp(-0)=1$ donc $h(x)=1$ pour tout $x$. En particulier $\exp(x)\neq 0$ pour tout $x$. Fixons $y\in \mathbb{R}$. Soit $g(x)=\frac{\exp(x+y)}{\exp(y)}$. On a que $g(0)=1$ et $g'(x)=g(x)$. Donc $g(x)=\exp(x)$.
+\item 
+$$
+\exp(x)=\sum_{k=0}^{\infty}  \frac{x^{k}}{k!}=1+\sum_{k=1}^{\infty} \frac{x^{k}}{k!}.
+$$
+Donc, pour $x\ge 0$, on a $\exp(x) \ge 1>0$. Pour $x<0$, on a que $\exp(x)=\frac{1}{\exp(-x)}>0$. Et $\exp'(x)=\exp(x)>0$, donc $\exp$ est strictement croissante.
+\item Soit $h(x)=\exp(x)-1-x$. On a $h(0)=\exp(0)-1=0$. On veut montrer que $h$ est croissante pour $x\ge 0$ et decroissante pour $x\le 0$. Si c'est le cas, alors $h$ atteint son minimum en $x=0$, et $h(0)=0$, cela montrera que $h(x)\ge 0$. On a que $h'(x)=\exp'(x)-1=\exp(x)-1$, donc en effet $h'(x)\ge 0$ pour $x\ge 0$, donc $h$ est croissante pour $x\ge 0$. Pour $x\le 0$, on a $\exp(x)=\frac{1}{\exp(-x)}\le 1$, donc $h'(x)\le 0$ et donc $h$ est decroissante pour $x\le 0$.
+\item On a que $\exp$ est injective car elle est continue et strictement croissante et surjetive par continuite plus les limites a la infini et le TVI.
+\end{enumerate}
+\end{proof}
