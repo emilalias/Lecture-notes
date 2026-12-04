@@ -1,0 +1,135 @@
+\todo{Lecture 21}
+\begin{notation}
+On note $e:=\exp(1)\approx 2.718$ (le nombre d'Euler).
+\end{notation}
+\item Pour tout $k\in \mathbb{N}$, on a
+$$
+\exp(kx)=\exp(x+x+\dots +x)=\exp(x)\exp((k-1)x)=\exp(x)^{k}.
+$$
+Par le point 2, on a que
+$$
+\exp(-kx)=\frac{1}{\exp(kx)}=\frac{1}{\exp(x)^{k}}=\exp(x)^{-k}.
+$$
+Donc, pour tout $k\in \mathbb{Z}$, on a que $\exp(kx)=\exp(x)^{k}$.
+
+Soit $q\in \mathbb{Q}$. On peut ecrire $q=\frac{m}{n}$ avec $m\in \mathbb{Z}$ et $n\in \mathbb{N}^{*}$. Donc
+$$
+\exp\left( \frac{m}{n}x \right)^{n}=\exp\left( \frac{m}{n}nx \right)=\exp(mx)=\exp(x)^{m}.
+$$
+On prend la racine $n$-ieme et donc $\exp\left( \frac{m}{n}x \right)=\exp(x)^{m/n}$.
+\end{enumerate}
+\end{proof}
+
+\section{La fonction logarithme}
+
+\begin{definition}
+Le logarithme est la fonction reciproque de l'exponentielle :
+$$
+\log := \exp ^{-1}:(0,+\infty)\to \mathbb{R}.
+$$
+Ainsi, 
+$$
+\exp((\log(x)))=x\quad (x>0),\quad \log(\exp(t))=t\quad (t\in \mathbb{R}).
+$$
+\end{definition}
+\begin{proposition}
+La fonction logarithme a les proprietes suivantes :
+\begin{enumerate}
+\item $\log$ est strictement croissante et bijective, avec $\log(1)=0$.
+\item Elle est derivable sur $(0,+\infty)$ et $\log '(x)=1/x$.
+\item $\log(xy)=\log(x)+\log(y)$ pour $x,y>0$.
+\item Pour $x>0$ et $q\in \mathbb{Q}$,
+$$
+\log(x^{q})=q\log(x).
+$$
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item $\exp(0)=1$, donc $\log(\exp(0))=\log(1)=0$.
+\item On a que comme $\exp$ est derivable et $\exp'\neq 0$, l'inbers de $\exp$ est derivable aussi. On peut appliquer les proprietes pour les derivees de reciproques et on obtient que
+$$
+\log'(x)=\frac{1}{x}.
+$$
+\item On a 
+$$
+\exp(\log(x)+\log(y))=\exp(\log (y))\exp(\log(y))=xy,
+$$
+on prend alors le logarithme de deux cotes et on obtient le resultat.
+\item Soit $x>0$ et $q\in \mathbb{Q}$, alors
+$$
+\exp(q\log(x))=\exp(\log(x))^{q}=x^{q},
+$$
+on prend alors le logarithme des deux cotes et on obtient le resultat.
+\end{enumerate}
+\end{proof}
+\begin{proposition}
+Sur $(-1,1]$, on a cette serie entiere pour le logarithme :
+$$
+\log(1+x)=\sum_{n=1}^{\infty}  \frac{(-1)^{n+1}}{n}x^{n}, \quad -1<x\le 1.
+$$
+\end{proposition}
+\begin{proof}
+Soit $f(x)=\log(1+x)$. On a que $f'(x)=\frac{1}{1+x}$ et $g(x)=\sum_{k=0}^{\infty}x^{k}=\frac{1}{1-x}$. Donc $f(x)=g(-x)=\sum_{k=0}^{\infty}(-1)^{k}x^{k}$. Aussi
+$$
+f'(x)=\sum_{k=1}^{\infty} ka_{k}x^{k-1}=\sum_{k=0}^{\infty} (k+1)a_{k+1}x^{k}.
+$$
+Le reste de la preuve est laisse en exercise.
+\end{proof}
+
+\begin{definition}
+Pour $x>0$ et $y\in \mathbb{R}$, on definit la puissance reelle par
+$$
+x^{y}:= \exp(y\log(x)).
+$$
+\end{definition}
+\begin{proposition}
+Soient $\alpha>0$ et $b>1$. Alors
+$$
+\lim_{ x \to +\infty } \frac{\log(x)}{x^{\alpha}}=0,\quad \lim_{ x \to 0^{+} } x^{\alpha}\log(x)=0,
+$$
+
+et
+$$
+\lim_{ x \to \infty } \frac{b^{x}}{x^{\alpha}}=+\infty ,\quad \lim_{ x \to -\infty } b^{x}|x|^{\alpha}=0.
+$$\end{proposition}
+
+\section{Series de Taylor}
+\begin{definition}
+Soient $I$ un intervalle ouvert, $f\in C^{\infty}(I)$ et $x_{0}\in I$. La serie de Taylor de $f$ en $x_{0}$ est
+$$
+\sum_{k=0}^{\infty} \frac{f^{(k)}(x_{0})}{k!}(x-x_{0})^{k}.
+$$
+Lorsque $x_{0}=0$, on l'appelle aussi serie de Maclaurin.
+\end{definition}
+\begin{remark}
+\begin{itemize}
+\item On peut former cette serie pour toute fonction $C^{\infty}$.
+\item Cette serie converge vers une fonction $g$ sur un intervalle ouverte autour de $x_{0}$ si et seulement si le rayon de convergence de la serie est strictement positif.
+\item Dans ce cas, et si $f=g$ sur cet intervalle, on dit que $f$ est analytique au voisinage de $x_{0}$.
+\end{itemize}
+\end{remark}
+\begin{definition}
+Soient $I$ un intervalle ouvert et $f\in C^{\infty}(I)$. La fonction $f$ est analytique au voisinage de $x_{0}\in I$ s'il existe $\delta>0$ tel que $(x_{0}-\delta,x_{0}+\delta)\subseteq I$ et 
+$$
+f(x)=\sum_{k=0}^{\infty}  \frac{f^{(k)}(x_{0})}{k!}(x-x_{0})^{k},\quad |x-x_{0}|<\delta.
+$$
+Elle est analytique sur $I$ si elle l'est au voisinage de chaque point de $I$.
+\end{definition}
+\begin{notation}
+L'ensemble des fonctions analytiques sur $I$ est note $C^{\omega}(I)$. On verra ci-dessous que $C^{\omega}(\mathbb{R})\subsetneq C^{\infty}(\mathbb{R})$.
+\end{notation}
+\begin{proposition}
+La somme d'une serie entiere de rayon $R$ positif est analytique sur $(-R,R)$.
+\end{proposition}
+\subsection{Application : les fonction trigonometriques}
+\begin{definition}
+On definit 
+$$
+\sin:\mathbb{R}\to \mathbb{R}, x\mapsto \sum_{n=0}^{\infty}  \frac{(-1)^{n}}{(2n+1)!}x^{2n+1}.
+$$
+De la, on definit $\cos=\sin'$ et $\tan=\sin /\cos$ sur les domaines naturels.
+\end{definition}
+\begin{proposition}[Caracterisation du sinus]
+Si $f:\mathbb{R}\to \mathbb{R}$ est deux fois derivable et satisfait $f(0)=0$, $f'(0)=1$ et $f''=-f$, alors $f=\sin$.
+\end{proposition}
