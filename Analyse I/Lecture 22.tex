@@ -1,0 +1,135 @@
+\todo{Lecture 22}
+\chapter{Integration}
+\begin{definition}
+Une subdivision de $[a,b]$ est un ensemble 
+$$
+\sigma=\{ x_{0},x_{1},\dots,x_{n} \}\quad \text{ou}\quad a=x_{0}<x_{1}<\dots<x_{n}=b.
+$$
+Ici, $n\ge 1$ est entier. Le pas de la subdivision est le nombre
+$$
+\max\{ x_{i}-x_{i-1}:1\le i\le n \}.
+$$
+\end{definition}
+
+\begin{definition}
+La somme de Darboux inferieure associe a $\sigma$ est
+$$
+\underline{S}(f,\sigma)=\sum_{i=1}^{n} m_{i}(x_{i}-x_{i-1}),\quad m_{i}=\inf_{x \in [x_{i-1},x_{i}]}f(x).
+$$
+De meme, la somme de Darboux superieure associe a $\sigma$ est
+$$
+\overline{S}(f,\sigma)=\sum_{i=1}^{n} M_{i}(x_{i}-x_{i-1}),\quad M_{i}=\sup_{x \in [x_{i-1},x_{i}]}f(x).
+$$
+\end{definition}
+\begin{definition}
+Soit $f:[a,b]\to \mathbb{R}$ bornee. Son integrale inferieure est
+$$
+\underline{S}(f)=\sup \{ \underline{S}(f,\sigma):\sigma\text{ est une subdivision de }[a,b] \}.
+$$
+Son integrale superieure est
+$$
+\overline{S}(f)=\inf \{ \overline{S}(f,\sigma):\sigma\text{ est une subdivision de }[a,b] \}.
+$$
+\end{definition}
+\begin{lemma}
+Pour toutes subdivisions $\sigma_{1}$ et $\sigma_{2}$,
+$$
+\underline{S}(f,\sigma_{1})\le \overline{S}(f,\sigma_{2}).
+$$
+En particulier, $\underline{S}(f)\le \overline{S}(f)$.
+\end{lemma}
+\begin{proof}
+Soit $\sigma _{12}=\sigma_{1}\cup \sigma_{2}$. Alors
+$$
+\underline{S}(f,\sigma_{1})\le \underline{S}(f,\sigma _{12})\le \overline{S}(f,\sigma _{12})\le \overline{S}(f,\sigma_{2}). 
+$$
+On conclut en prenant l'infinum sur $\sigma_{2}$ avec $\sigma_{1}$ fixe, et puis on prend le supremum sur $\sigma_{1}$.
+\end{proof}
+\begin{definition}[Integrale de Riemann]
+Une fonction $f:[a,b]\to \mathbb{R}$ est dite integrable sur $[a,b]$ au sens de Riemann si elle est bornee et
+$$
+\underline{S}(f)=\overline{S}(f).
+$$
+Dans ce cas, on note cette valeur comme
+$$
+\int_{a}^{b} f(x) \, \mathrm{d}x\quad \text{ou}\quad \int_{a}^{b} f \, \quad \text{ou}\quad \int f ,
+$$
+et on l'appelle l'integrale de $f$ de $a$ a $b$.
+\end{definition}
+\begin{remark}
+Par convention, si $a<b$, on pose
+$$
+\int_{b}^{a} f(x) \, \mathrm{d}x =-\int_{a}^{b} f(x) \, \mathrm{d}x \quad \text{et}\quad \int_{c}^{c} f(x) \, \mathrm{d}x =0\quad(c\in [a,b]).
+$$
+Aussi, pour $a=b$, on definit $\underline{S}(f)=\overline{S}(f)=\int f=0$.
+\end{remark}
+\begin{theorem}
+Si $f:[a,b]\to \mathbb{R}$ est continue, elle est integrable.
+\end{theorem}
+\begin{proof}
+Par Weierstrass, $f$ est bornee. Fixons $\varepsilon>0$. Par Heine, $f$ est uniformement continue sur $[a,b]$, donc il existe $\delta>0$ tel que
+$$
+\forall x,y\in[a,b]:|x-y|<\delta \Rightarrow |f(x)-f(y)|< \frac{\varepsilon}{b - a}.
+$$
+Pour toute subdivision $\sigma$ de pas inferieur a $\delta$, on a
+$$
+\overline{S}(f,\sigma)=\sum_{i=1}^{n} M_{i}(x_{i}-x_{i-1}),\quad \underline{S}(f,\sigma)=\sum_{i=1}^{n} m_{i}(x_{i}-x_{i-1}),
+$$
+ou $M_{i}=f(u_{i})$ pour $u_{i}\in [x_{i-1},x_{i}]$ et $m_{i}=f(v_{i})$ pour $v_{i}\in [x_{i-1},x_{i}]$. Donc,
+$$
+\overline{S}(f,\sigma)-\underline{S}(f,\sigma)=\sum_{i=1}^{n}(f(u_{i})-f(v_{i}))(x_{i}-x_{i-1}). 
+$$
+Comme $u_{i},v_{i}\in [x_{i-1},x_{i}]$ et $|x_{i}-x_{i-1}|< \delta$, on a donc
+$$
+f(u_{i})-f(v_{i})\le \frac{\varepsilon}{b -a}.
+$$
+Alors
+$$
+\overline{S}(f,\sigma)-\underline{S}(f,\sigma)\le \sum_{i=1}^{n} \frac{\varepsilon}{b - a}(x_{i}-x_{i-1})=\varepsilon.
+$$
+Par le lemme on a que 
+$$
+\underline{S}(f,\sigma)\le \underline{S}(f)\le \overline{S}(f)\le \overline{S}(f,\sigma),
+$$
+donc, $0\le \overline{S}(f)-\underline{S}(f)\le \varepsilon$. Comme $\varepsilon$ est quelconque, on a donc que $\overline{S}(f)=\underline{S}(f)$ et $f$ est integrable.
+\end{proof}
+\begin{proposition}
+Soit $f:[a,b]\to \mathbb{R}$ une fonction integrable. Si $(\sigma _{n})$ est une suite de subdivisions de $[a,b]$ dont le pas tend vers zero, alors
+$$
+\int_{a}^{b} f(x) \, \mathrm{d}x =\lim_{ n \to \infty }\overline{S}(f,\sigma _{n})=\lim_{ n \to \infty } \underline{S}(f,\sigma _{n}).
+$$\end{proposition}
+\begin{proof}
+Soit $f$ continue. Comme $f$ est integrable, on a pour tout $n$ :
+$$
+\underline{S}(f,\sigma _{n})\le \underline{S}(f)=\overline{S}(f)\le \overline{S}(f,\sigma _{n}).
+$$
+Il suffit de montrer que $\overline{S}(f,\sigma _{n}) -\underline{S}(f,\sigma _{n})\to 0$ pour $n\to \infty$. 
+
+Soit $\varepsilon>0$. Par le theoreme de Heime, $f$ est uniformement continue. Des lors, on peut choisir un $\delta>0$ tel que $|f(x)-f(y)|<\varepsilon /(b - a)$ pour tous $x,y\in [a,b]$ tels que $|x-y|<\delta$. Il existe un $N$ tel que, pour $n\ge N$, le pas de $\sigma _{n}$ est inferieur a $\delta$, d'ou
+$$
+0\le \overline{S}(f,\sigma _{n})-\underline{S}(f,\sigma _{n})\le \varepsilon.
+$$
+\end{proof}
+
+\paragraph{Proprietes de l'integrale}
+\begin{proposition}
+Si $f$ et $g$ sont integrables sur $[a,b]$, alors pour tous $\alpha,\beta \in \mathbb{R}$ la fonction $\alpha f+\beta g$ est integrable sur $[a,b]$ et
+$$
+\int_{a}^{b} (\sigma f+\beta g)(x) \, \mathrm{d}x=\alpha \int_{a}^{b} f(x) \, \mathrm{d}x +\beta \int_{a}^{b} g(x) \, \mathrm{d}x . 
+$$
+\end{proposition}
+\begin{proposition}
+Soit $f:[a,b]\to \mathbb{R}$ integrable. Si $g:[a,b]\to \mathbb{R}$ est egale a $f$ saut en un nombre fini de points, alors $g$ est integrable et
+$$
+\int_{a}^{b} g(x) \, \mathrm{d}x =\int_{a}^{b} f(x) \, \mathrm{d}x .
+$$
+\end{proposition}
+\begin{proof}
+Soit $h:[a,b]\to \mathbb{R}$ telle que $h(x)=0$ pour tout $x \in [a,b]\setminus \{ c \}$, pour un certain $c\in [a,b]$. Considerons $c\in(a,b)$ et $\sigma=\{ a,x_{1},x_{2},b \}$ avec $x_{1}<c<x_{2}$ de sorte que $0<x_{2}-x_{1}\le \eta$. Alors 
+$$
+-|h(c)|\eta\le \underline{S}(h,\sigma)\le \underline{S}(h)\le \overline{S}(h)\le \overline{S}(h,\sigma)\le |h(c)|\eta.
+$$
+On prend $\eta \to 0$, donc $\underline{S}(h)=\overline{S}(h)=0$. Donc, $h$ est integrable et $\int_{a}^{b} h =0$.
+
+La fonction $g-f$ est une combinaison lineaire de telles fonctions, donc $g-f$ est integrabl et $\int g-f=0$. Et $g=f+(g-f)$, donc $g$ est integrable et $\int g=\int f+\int(g-f)=\int f$.
+\end{proof}
