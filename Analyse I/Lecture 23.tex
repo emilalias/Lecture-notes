@@ -1,0 +1,166 @@
+\todo{Lecture 23}
+\begin{proposition}[Encadrement]
+Si $f:[a,b]\to \mathbb{R}$ est integrable, alors
+$$
+(b - a)\inf_{[a,b]}f\le \int_{a}^{b} f(x) \, \mathrm{d}x \le (b - a)\sup_{[a,b]}f.
+$$
+\end{proposition}
+\begin{proof}
+Soit $\sigma=\{ a,b \}$. Alors, 
+\begin{align*}
+(b - a)\inf_{[a,b]}f & \le \sup_{\tilde{\sigma}}\underline{S}(f,\tilde{\sigma})  \\
+& =\underline{S}(f)=\int_{a}^{b} f(x) \, \mathrm{d}x  \\
+ & = \overline{S}(f) = \inf_{\tilde{\sigma}}\overline{S}(f,\tilde{\sigma}) \\
+ &  \le \overline{S}(f,\sigma)= (b - a)\sup_{[a,b]}f.
+\end{align*}
+\end{proof}
+\begin{theorem}[Valeur moyenne]
+Si $f:[a,b]\to \mathbb{R}$ est continue ($a<b$), alors il existe un $c\in[a,b]$ tel que
+$$
+f(c)=\frac{1}{b- a}\int_{a}^{b} f(x) \, \mathrm{d}x .
+$$
+\end{theorem}
+\begin{proof}
+Comme $f$ est continue, par Weierstrass, on peut poser $m=\min_{[a,b]}f$ et $M=\max_{[a,b]}f$. Par encadrement,
+$$
+m\le \frac{1}{b - a}\int_{a}^{b} f(x) \, \mathrm{d}x \le M.
+$$
+Donc, par le TVI, $f$ atteint cette valeur en un $c\in [a,b]$.
+\end{proof}
+\begin{proposition}
+Si $f$ est integrable sur $[a,b]$, alors $f^{+}=\max(f,0)$ aussi.
+\end{proposition}
+\begin{proof}
+Comme $f$ est bornee, $f^{+}$ l'est aussi. Pour $x,y$ dans un meme sous-intervalle $J$, en discutant les signes de $f(x)$ et $f(y)$, on obtient 
+$$
+|f^{+}(x)-f^{+}(y)|\le |f(x)-f(y)|\le \sup_{J}f-\inf_{J}f.
+$$
+On en deduit
+$$
+\sup_{J}f^{+}-\inf_{J}f\le \sup_{J}f-\inf_{J}f.
+$$
+Ainsi, pour toute subdivision $\sigma$,
+$$
+0\le \overline{S}(f^{+})-\underline{S}(f^{+})\le \overline{S}(f^{+},\sigma)-\underline{S}(f^{+},\sigma)\le \overline{S}(f,\sigma)-\underline{S}(f,\sigma).
+$$
+Comme $f$ est integrable, pour toute $\varepsilon>0$, on peut choisir $\sigma$ tel que le membre de droite est inferieur a $\sigma$. Des lors, $\overline{S}(f^{+})=\underline{S}(f^{+})$ et $f^{+}$ est integrable.
+\end{proof}
+\begin{corollary}
+Si $f$ et $g$ sont integrables sur $[a,b]$, alors
+\begin{itemize}
+\item la partie positive $f^{+}=\max(f,0)$,
+\item la partie negative $f^{-}=\max(-f,0)$,
+\item la valeur absolue $|f|$ et,
+\item la fonction maximum $\max(f,g)$
+\end{itemize}
+sont integrables sur $[a,b]$.
+\end{corollary}
+\begin{theorem}[Relation de Chasles]
+		Soient $f:[a,b]\to \mathbb{R}$ et $c\in [a,b]$. La fonction $f$ est integrable sur $[a,b]$ si et seulement si elle l'est sur $[a,c]$ et sur $[c,b]$. Dans ce cas,
+		$$
+\int_{a}^{b} f(t) \, \mathrm{d}t=\int_{a}^{c} f(t) \, \mathrm{d}t+\int_{c}^{b} f(t) \, \mathrm{d}t . 
+$$
+\end{theorem}
+\begin{definition}
+Une fonction $f:[a,b]\to \mathbb{R}$ est continue par morceaux s'il existe une subdivsion 
+$$
+a=x_{0}<x_{1}<\dots<x_{n}=b
+$$
+et des fonctions continues $f_{i}:[x_{i-1},x_{i}]\to \mathbb{R}$ telles que
+$$
+f(x)=f_{i}(x),\quad x \in (x_{i-1},x_{i}),\quad i=1,\dots,n.
+$$
+\end{definition}
+\begin{proposition}
+Si $f$ est continue par morceaux, alors elle est integrable et
+$$
+\int_{a}^{b} f(x) \, \mathrm{d}x =\sum_{i=1}^{n} \int_{x_{i-1}}^{x_{i}}f_{i}(x)  \, \mathrm{d}x .
+$$
+\end{proposition}
+\begin{proof}
+Sur chaque $[x_{i-1},x_{i}]$, la fonction $f$ coincide avec la fonction continue $f_{i}$, sauf eventuellement aux extremites. Elle est donc integrable sur ce segment, avec la meme integrale que $f_{i}$. La relation de Chasles permet de reunir les segments et d'obtenir la formule.
+\end{proof}
+\begin{definition}
+Soient $I$ un intervalle non reduit a un point et $f:I\to \mathbb{R}$. Une primitive de $f$ est une fonction derivable $g:I\to \mathbb{R}$ telle que
+$$
+g'(x)=f(x),\quad \forall x \in I.
+$$
+\end{definition}
+\begin{proposition}
+Si $h$ et $g$ sont deux  primitives d'une meme fonction $f$ sur un intervalle $I$, alors $h-g$ est constante.
+\end{proposition}
+\begin{theorem}[Premier theoreme fondamental de l'analyse]
+Soit $f:[a,b]\to \mathbb{R}$ integrable, et posons
+$$
+g:[a,b]\to \mathbb{R},x\mapsto \int_{a}^{x} f(t) \, \mathrm{d}t.
+$$
+Si $f$ est continue en $x_{0}\in [a,b]$, alors $g$ est derivable en $x_{0}$ et $g'(x_{0})=f(x_{0})$. En particulier, si $f$ est continue, alors $g$ est une primitive de $f$.
+\end{theorem}
+\begin{proof}
+Par Chasles, comme $f$ est integrable sur $[a,b]$, elle est integrable sur $[a,x]$ pour tout $x \in [a,b]$, donc $g$ est bien definie. Fixons $\varepsilon>0$. Comme $f$ est continue en $x_{0}$, il existe $\delta>0$ tel que
+$$
+\forall x \in [a,b]:|x-x_{0}|<\delta \Rightarrow |f(x)-f(x_{0})|<\varepsilon.
+$$
+Comme $g(x)=\int_{a}^{x} f(t) \, \mathrm{d}t$, par Chasles on a
+$$
+g(x)=\int_{a}^{x_{0}} f(t) \, \mathrm{d}t +\int_{x_{0}}^{x} f(t) \, \mathrm{d}t=g(x_{0})+\int_{x_{0}}^{x} f(t) \, \mathrm{d}t. 
+$$
+En reorganisant, on  a que
+$$
+g(x)-g(x_{0})=\int_{x_{0}}^{x} f(t) \, \mathrm{d}t. 
+$$
+Xi $x_{0}<x<x_{0}+\delta$, alors pour $t\in [x_{0},x]$ on a que
+$$
+|x_{0}-t|\le |x_{0}-x|<\delta \Rightarrow f(x_{0})-\varepsilon\le f(t)\le f(x_{0})+\varepsilon.
+$$
+Par encadrement
+$$
+(f(x_{0})-\varepsilon)(x-x_{0})\le \int_{x_{0}}^{x} f(t) \, \mathrm{d}t\le (f(x_{0})+\varepsilon)(x-x_{0}). 
+$$
+Alors
+$$
+f(x_{0})-\varepsilon\le \frac{g(x)-g(x_{0})}{x-x_{0}}\le f(x_{0})+\varepsilon.
+$$
+Si $x_{0}-\delta<x<x_{0}$, on arrive a la meme conclusion car
+$$
+\frac{1}{x-x_{0}}\int_{x_{0}}^{x} f(t) \, \mathrm{d}t =\frac{1}{x_{0}-x}\int_{x}^{x_{0}} f(t) \, \mathrm{d}t. 
+$$
+Donc
+$$
+|x-x_{0}|<\delta \Rightarrow \left\lvert  \frac{g(x)-g(x_{0})}{x-x_{0}}-f(x_{0})  \right\rvert <\varepsilon
+$$
+Donc 
+$$
+g'(x_{0})=\lim_{ x \to x_{0},x\neq x_{0} } \frac{g(x)-g(x_{0})}{x-x_{0}}=f(x_{0}).
+$$
+\end{proof}
+\begin{theorem}[Second theoreme fondamental de l'analyse]
+Soient $f:[a,b]\to \mathbb{R}$ integrable et $g$ une primitive de $f$. Alors
+$$
+\int_{a}^{b} f(x) \, \mathrm{d}x =g(b)-g(a).
+$$
+\end{theorem}
+\begin{notation}
+On peut ecrire $[g(x)]_{a}^{b}=g(b)-g(a)$.
+\end{notation}
+\begin{proof}
+Soit $\sigma=\{ a=x_{0}<x_{1}<\dots<x_{n}=n \}$ une subdivision de $[a,b]$. On a
+\begin{align*}
+g(b)-g(a) & =g(x_{n})-g(x_{0}) \\
+ & =\sum_{i=1}^{n} g(x_{i})-g(x_{i-1}) \\
+ & =\sum_{i=1}^{n} g'(c_{i})(x_{i}-x_{i-1}) \\
+ & =\sum_{i=1}^{n} f(c_{i})(x_{i}-x_{i-1}).
+\end{align*}
+Comme $$\inf_{[x_{i-1},x_{i}]}f\le f(c_{i})\le  \sup_{[x_{i-1},x_{i}]}f$$, on a
+$$
+\underline{S}(f,\sigma)\le g(b)-g(a)\le \overline{S}(f,\sigma).
+$$
+On prend le infinum sur $\sigma$ a droite et le supremum a gauche, et on trouve
+$$
+\underline{S}(f)\le g(b)-g(a)\le \overline{S}(f).
+$$
+Comme $f$ est integrable, alors
+$$
+\underline{S}(f)=\overline{S}(f)=\int_{a}^{b} f(t) \, \mathrm{d}t. 
+$$
+\end{proof}
