@@ -1,0 +1,120 @@
+\todo{Lecture 24}
+\begin{remark}
+Si $g:[a,b]\to \mathbb{R}$ est derivable et $g'$ est integrable. Alors on a que
+$$
+g(x)=g(a)+\int_{a}^{x} g'(t) \, \mathrm{d}t. 
+$$
+\end{remark}
+\begin{remark}
+Soit $f:\mathbb{R}\to \mathbb{R}$ continue. Etant donnees deux fonctions derivables $\alpha,\beta:\mathbb{R}\to \mathbb{R}$, on definit
+$$
+h:\mathbb{R}\to \mathbb{R}, x\mapsto \int_{\alpha(x)}^{\beta(x)} f(t) \, \mathrm{d}t. 
+$$
+On peut deriver $h$ comme
+$$
+h'(x)=f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x).
+$$
+\end{remark}
+\begin{proposition}
+Si $f:[a,b]\to \mathbb{R}$ est integrable et $f\ge 0$, alors :
+\begin{enumerate}
+\item $\int_{a}^{b} f(t) \, \mathrm{d}t\ge 0$.
+\item si cette integrale est nulle et $f$ est continue, alors $f=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Par encadrement, 
+$$
+\int_{a}^{b} f(t) \, \mathrm{d}t\ge (b-a)\inf_{[a,b]}f\ge 0. 
+$$
+\end{proof}
+\begin{proposition}
+Si $f,g:[a,b]\to \mathbb{R}$ sont integrables et $f(x)\le g(x)$ pour tout $x$, alors
+$$
+\int_{a}^{b} f(x) \, \mathrm{d}x \le \int_{a}^{b} g(x) \, \mathrm{d}x .
+$$
+\end{proposition}
+\begin{proof}
+$$
+\int_{a}^{b} g(x) \, \mathrm{d}x =\int_{a}^{b} f(x) \, \mathrm{d}x +\underbrace{ \int_{a}^{b} (g-f)(x) \, \mathrm{d}x }_{ \ge 0 } \ge \int_{a}^{b} f(x)  \, \mathrm{d}x .
+$$
+\end{proof}
+\begin{proposition}
+Si $f:[a,b]\to \mathbb{R}$ est integrable, alors $|f|$ l'est aussi et 
+$$
+\left\lvert  \int_{a}^{b} f(t) \, \mathrm{d}t   \right\rvert \le \int_{a}^{b} |f(t)| \, \mathrm{d}t .
+$$
+\end{proposition}
+\begin{proof}
+Comme vu ci-dessus, comme $f$ est integrable, on a aussi que $f^{+}=\max(f,0)$et $f^{-}=\max(-f,0)$ son integrables et $f=f^{+}-f^{-}$ et $|f|=f^{+}+f^{-}$. Donc
+$$
+\left\lvert  \int f  \right\rvert =\left\lvert  \int f^{+}-f^{-}  \right\rvert =\left\lvert  \int f^{+}-\int f^{-}  \right\rvert \le \left\lvert  \int f^{+}  \right\rvert +\left\lvert  \int f^{-} \right\rvert=\int |f|.
+$$
+\end{proof}
+\begin{corollary}
+Si $f:[a,b]\to \mathbb{R}$ est integrable, alors
+$$
+g(x)=\int_{a}^{x} f(t) \, \mathrm{d}t,
+$$
+est lipschitzienne sur $[a,b]$.
+\end{corollary}
+\begin{proof}
+\begin{align*}
+|g(y)-g(x)| & =\left\lvert  \int_{ a}^{y} f(t) \, \mathrm{d}t-\int_{a}^{x} f(t) \, \mathrm{d}t   \right\rvert \\
+  & =\left\lvert  \int_{x}^{y} f(t) \, \mathrm{d}t  \right\rvert  \\
+  & \le \int_{x}^{y} |f(t)| \, \mathrm{d}t\le |y-x|\underbrace{ \sup_{[a,b]}|f| }_{ =L }.  
+\end{align*}
+\end{proof}
+
+\begin{theorem}
+Soit $(f_{n})$ une suite de fonctions continues sur $[a,b]$. Si cette suite converge uniformement vers $f$, alors
+$$
+\lim_{ n \to \infty }\int_{a}^{b} f_{n}(x) \, \mathrm{d}x =\int_{a}^{b} f(x) \, \mathrm{d}x . 
+$$
+\end{theorem}
+\begin{proof}
+On sait que comme $f_{n}$ converge uniformement vers $f$ et que les $f_{n}$ sont continues, alors $f$ est continue et donc integrable. On a
+$$
+\forall\varepsilon>0\,\exists N_{\varepsilon}\,\forall n\ge N_{\varepsilon}\,\forall x \in [a,b]:|f_{n}(x)-f(x)|< \frac{\varepsilon}{b - a}.
+$$
+Donc, pour tout $n\ge N_{\varepsilon}$ :
+\begin{align*}
+\left\lvert  \int_{a}^{b} f_{n}(x) \, \mathrm{d}x -\int_{a}^{b} f(x) \, \mathrm{d}x   \right\rvert  & = \left\lvert  \int_{a}^{b} f_{n}(x) -f(x)\,\mathrm{d}x   \right\rvert \\
+ & \le \int_{a}^{b} |f_{n}(x)-f(x)| \, \mathrm{d}x  \\
+ & \le (b - a)[\sup_{[a,b]}|f_{n}(x)-f(x)|]  \\
+ &  \le \varepsilon. 
+\end{align*}
+
+\end{proof}
+\begin{theorem}
+Etant donne une serie entiere
+$$
+h(x)=\sum_{n=0}^{\infty} a_{n}x^{n},
+$$
+on definit sa serie derivee par
+$$
+f(x)=\sum_{n=1}^{\infty}  na_{n}x^{n-1}.
+$$
+Si le rayon de convergence de la premiere serie vaut $R>0$, alors
+\begin{enumerate}
+\item le rayon de convergence de la serie derivee vaut aussi $R$; et
+\item les fonctions sommes verifient $h'(x)=f(x)$ pour tout $x \in(-R,R)$.
+\end{enumerate}
+\end{theorem}
+\begin{remark}
+Si $(b_{n})$ est une suite dans $\mathbb{R}_{+}$, alors $\limsup_{ n \to \infty }b_{n}=\limsup_{ n \to \infty }b_{n}^{n/(n-1)}$.
+\end{remark}
+\begin{proof}
+\begin{enumerate}
+\item Le rayon de convergence de la premiere serie vaut $R=1/L$ avec $L=\limsup_{ n \to \infty }|a_{n}|^{1/n}$. De meme, le rayon de convergence de la serie derivee vaut $R'=1/L'$ avec $L'=\limsup_{ n \to \infty }|na_{n}|^{1/(n-1)}=L$ donc $R'=R$.
+\item Pour $u\in(-R,R)$. Soit $f_{N}(x)=\sum_{n=1}^{N}na_{n}x^{n-1}$, on a que $f_{N}$ converge uniformement vers $f$ sur $[-|u|,|u|]$. Donc 
+\begin{align*}
+\int_{0}^{u} f(x) \, \mathrm{d}x  & =\int_{0}^{u} \lim_{ N \to \infty } f_{N}(x) \, \mathrm{d}x \\
+  & =\lim_{ N \to \infty } \int_{0}^{u} f_{N}(x) \, \mathrm{d}x  \\
+  & =\lim_{ N \to \infty } \sum_{n=1}^{N} \int_{0}^{u} na_{n}x^{n-1} \, \mathrm{d}x  \\
+  & =\lim_{ N \to \infty } \sum_{n=1}^{N} a_{n}u^{n} \\
+  &  =h(u)-a_{0}.
+\end{align*}
+On derive $\int_{0}^{u} f(x) \, \mathrm{d}x=h(u)-a_0$ par rapport a $u$ et on trouve le resultat $f(u)=h'(u)$.
+\end{enumerate}
+\end{proof}
