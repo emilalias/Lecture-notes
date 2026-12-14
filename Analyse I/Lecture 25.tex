@@ -1,0 +1,65 @@
+\todo{Lecture 25}
+\section{Techniques d'integration}
+\begin{theorem}[Changement de variable]
+Soient $f\in C^{0}([a,b])$ et $\psi \in C^{1}([\alpha,\beta])$, avec $\alpha<\beta$. Si $\psi([\alpha,\beta])\subseteq[a,b]$, alors $f\circ \psi$ est bien definie sur $[\alpha,\beta]$ et 
+$$
+I=\int_{\psi(\alpha)}^{\psi(\beta)} f(x) \, \mathrm{d}x =\int_{\alpha}^{\beta} f(\psi(t))\psi'(t) \, \mathrm{d}t.
+$$
+\end{theorem}
+\begin{proof}
+Posons $h(t)=\int_{\psi(\alpha)}^{\psi(t)}f(x)  \, \mathrm{d}x$. Avec $h(\alpha)=0$ et  $h(\beta)=I$. Par le TFA, si $h$ est $C^{1}$, alors 
+$$
+I=h(\beta)=h(\alpha)+\int_{\alpha}^{\beta} h'(t) \, \mathrm{d}t. 
+$$
+Comme $f$ est continue sur $[a,b]$ elle admet une primitive $g$. Donc $h(t)=g(\psi(t))-g(\psi(\alpha))$. Elle est $C^{1}$ par composition et la regle de la chaine dit 
+$$
+h'(t)=g'(\psi(t))\psi'(t)=f(\psi(t))\psi'(t).
+$$
+\end{proof}
+\begin{theorem}[Integration par parties]
+Pour toutes fonctions $f,g\in C^{1}([a,b])$, on a
+$$
+\int_{a}^{b} f(x)g'(x) \, \mathrm{d}x =[f(x)g(x)]_{a}^{b}-\int_{a}^{b} f'(x)g(x) \, \mathrm{d}x .
+$$
+\end{theorem}
+\begin{proof}
+Comme $f,g\in C^{1}$, alors $fg\in C^{1}$. Par le TFA, on a que
+$$
+(fg)(b)=(fg)(a)+\int_{a}^{b} (fg)'(t) \, \mathrm{d}t. 
+$$
+Et
+$$
+[fg]_{a}^{b}=\int_{a}^{b}(f'g+fg')(x)  \, \mathrm{d}x =\int_{a}^{b} (f'g)(x) \, \mathrm{d}x +\int_{a}^{b} (fg')(x) \, \mathrm{d}x. 
+$$
+\end{proof}
+\begin{theorem}[Taylor avec reste integral]
+Soient $n\in \mathbb{N}$, $I$ un intervalle ouvert, $x_{0}\in I$ et $f\in C^{n+1}(I)$. Pour tout $x \in I$,
+$$
+f(x)=\sum_{k=0}^{n} \frac{f^{(k)}(x_{0})}{k!}(x-x_{0})^{k} +\frac{1}{n!}\int_{x_{0}}^{x} (x-t)f^{(n+1)}(t) \, \mathrm{d}t. 
+$$
+\end{theorem}
+\begin{proof}
+Posons $$R_{m}(x)=\frac{1}{m!}\int_{x_{0}}^{x} (x-t)^{m}f^{(m+1)}(t) \, \mathrm{d}t, \quad P_{m}(x)=\sum_{k=0}^{m} \frac{f^{(k)}(x_{0})}{k!}(x-x_{0})^{k}.$$ On a 
+$$
+R_{0}(x)=\int_{x_{0}}^{x} f'(t) \, \mathrm{d}t,\quad P_{0}(x)=f(x_{0}) ,
+$$
+donc $f=P_{0}+R_{0}$ par le TFA. En integrant par parties avec
+$$
+u(t)=-\frac{(x-t)^{m+1}}{(m+1)!},\quad v(t)=f^{(m+1)}(t),
+$$
+on a
+\begin{align*}
+R_{m}(x) & =[uv]_{x_{0}}^{x}+\underbrace{ \int_{x_{0}}^{x} \frac{(x-t)^{m +1}}{(m +1)!}f(m+2)(t) \, \mathrm{d}t }_{ R_{m+1}(x) } \\
+  & = \left[ -\frac{(x-t)^{m+1}}{(m+1)!}f^{(m+1)}(t) \right] _{x_{0}}^{x}+R_{m+1}(x) \\
+  &  = \frac{(x-x_{0})^{m+1}}{(m+1)!}f^{(m+1)}(x_{0})+R_{m+1}(x) \\
+  &   = P_{m+1}(x)-P_{m}(x)+R_{m+1}(x).
+\end{align*}
+Donc
+$$
+f=P_{0}+R_{0}=P_{0}+P_{1}-P_{0}+R_{1}=P_{1}+R_{1}.
+$$
+Par induction, alors 
+$$
+f=P_{n}+R_{n}.
+$$
+\end{proof}
